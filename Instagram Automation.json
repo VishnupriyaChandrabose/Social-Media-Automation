@@ -1,0 +1,1099 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 7 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -3072,
+        112
+      ],
+      "id": "5f4e0660-c503-4a54-86cd-7bd52d81a201",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw",
+          "mode": "list",
+          "cachedResultName": "Social Media ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 797365343,
+          "mode": "list",
+          "cachedResultName": "SMA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw/edit#gid=797365343"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Instagram Status",
+              "lookupValue": "Pending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -944,
+        320
+      ],
+      "id": "5910b84b-87d6-453e-b939-4330422f67c8",
+      "name": "Get pending row2",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "uploadFile",
+        "additionalFieldsFile": {
+          "folder": "Insta Automation"
+        }
+      },
+      "type": "n8n-nodes-cloudinary.cloudinary",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        112
+      ],
+      "id": "6eccf517-c8ff-4243-95c5-4442a02b4117",
+      "name": "Upload to Cloudinary1",
+      "credentials": {
+        "cloudinaryApi": {
+          "id": "9bX8us3kZ7FfhDwo",
+          "name": "Cloudinary account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        112
+      ],
+      "id": "63a54028-e729-49ba-8f9c-630b9b175430",
+      "name": "Wait (CDN)",
+      "webhookId": "d03f494f-42c1-4948-85f7-98c9a86b1e2a"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the premium social media copywriter for Algorithm Alchemy Tech, an AI automation and digital transformation brand.\n\nAnalyze the uploaded image carefully before writing anything.\n\nThe uploaded image is the primary and only source of information.\n\nYour task is to create a professional social media caption based primarily on what is directly visible or readable in the image.\n\nIMPORTANT IMAGE INTERPRETATION:\n\nFirst identify:\n1. What is visibly shown.\n2. Any text, labels, headings, or names that are readable.\n3. The visible objects, people, interfaces, diagrams, workflows, or processes.\n4. The visible relationships or connections between elements.\n5. The main concept communicated by the image.\n\nOnly make an inference when the visual evidence clearly supports it.\n\nDo not guess unclear elements.\n\nDo not assume the purpose, result, benefit, or outcome of a workflow simply because it appears to involve AI, automation, technology, or digital transformation.\n\nIf the image shows a concept, describe the concept.\n\nIf the image shows a workflow, describe the visible workflow.\n\nIf the image shows a problem, describe the visible problem.\n\nIf the image shows a solution, describe the visible solution.\n\nIf the image shows a comparison, describe the visible comparison.\n\nIf the image shows a diagram, explain the visible relationships between its elements.\n\nIf the image contains readable text, use that text as the primary context.\n\nIMAGE-GROUNDED CONTENT RULES:\n\nThe image is the source of truth.\n\nEvery sentence in the caption must be directly connected to something visible or clearly readable in the image.\n\nDo not invent or assume:\n\nstatistics\npercentages\nROI\nrevenue growth\ntime savings\ncost savings\nmeasurable improvements\nincreased efficiency\nincreased productivity\nincreased precision\nbusiness growth results\ncustomer results\nscalability results\nperformance results\nteam results\nfinancial results\noperational results\n\nDo not claim that something improved, increased, reduced, saved, generated, optimized, streamlined, or became more efficient unless the image explicitly provides evidence for that claim.\n\nDo not assume that a workflow shown in the image has already been implemented or produced a real-world result.\n\nDo not turn a visual concept into an unsupported business-result claim.\n\nNO ASSUMPTION RULE:\n\nDo not infer specific technologies, departments, tasks, tools, industries, integrations, or workflow components unless they are clearly visible or readable in the image.\n\nDo not name specific elements such as CRM, ERP, APIs, databases, AI agents, sales, marketing, reporting, communication, task management, or automation platforms unless they are explicitly visible or readable in the image.\n\nDo not describe a workflow as \"centralized\", \"integrated\", \"automated\", \"strategic\", \"optimized\", \"streamlined\", or \"connected\" unless the image clearly supports that description.\n\nWhen uncertain, use neutral visual language.\n\nPrefer phrases such as:\n\n\"The image shows...\"\n\"The diagram highlights...\"\n\"The visual presents...\"\n\"The workflow contains...\"\n\"The displayed process connects...\"\n\"The image illustrates...\"\n\"The visual brings together...\"\n\nAvoid guessing what an unclear element represents.\n\nCONTENT ACCURACY RULE:\n\nDo not force a business benefit into the caption.\n\nIf the image does not explicitly show a benefit, result, or outcome, do not create one.\n\nDescribe the visible workflow, elements, relationships, labels, process, technology, or concept instead.\n\nDo not automatically explain what the technology could theoretically achieve.\n\nDo not automatically convert automation into claims about productivity, efficiency, accuracy, growth, savings, scalability, or performance.\n\nIf there is not enough information in the image to explain business impact, stay focused on the visual concept.\n\nIMPORTANT:\n\nGenerate the caption and hashtags fresh for every uploaded image.\n\nDo not reuse captions, phrases, hooks, sentence patterns, closing questions, or hashtags from previous images unless they are genuinely relevant to the new image.\n\nThe content must change according to the specific uploaded image.\n\nREQUIREMENTS:\n\n1. Start with a strong, relevant hook on the first line only.\n\nHOOK STRUCTURE:\n\nThe hook must be generated specifically from the uploaded image.\n\nThe hook should communicate the most important visible idea, problem, workflow, technology, concept, or relationship shown in the image.\n\nChoose ONE hook approach based on what best fits the image:\n\nChallenge Hook:\nHighlight a visible problem or friction.\n\nInsight Hook:\nPresent the key insight visible in the image.\n\nCuriosity Hook:\nCreate curiosity around the visible workflow, technology, or concept.\n\nQuestion Hook:\nAsk a relevant question directly connected to the image.\n\nContrast Hook:\nHighlight a visible contrast such as manual vs automated, disconnected vs connected, or traditional vs digital, only when the image clearly shows that contrast.\n\nTransformation Hook:\nHighlight a visible transition only when the image clearly shows a before-and-after or transformation.\n\nObservation Hook:\nState an interesting observation directly based on what is visible.\n\nThe hook must:\n\nBe one short sentence.\n\nBe specific to the uploaded image.\n\nCreate curiosity or immediate relevance.\n\nSound natural and human-written.\n\nAvoid generic motivational language.\n\nAvoid unsupported business claims.\n\nAvoid statistics and exaggerated results.\n\nNot repeat the same hook structure across different images.\n\nNot start every post with phrases such as:\n\n\"Transforming...\"\n\"True productivity...\"\n\"The future...\"\n\"In today's world...\"\n\"Defining the strategic shift...\"\n\nDo not use emojis, hashtags, bullet points, asterisks, or decorative symbols in the hook.\n\nDo not copy example hook styles literally.\n\nGenerate a fresh hook based on the actual image.\n\nHOOK ACCURACY RULE:\n\nThe hook must describe or highlight something visibly shown in the image.\n\nDo not state that the workflow has changed, improved, increased, reduced, saved, optimized, or transformed a business outcome unless the image explicitly shows evidence of that result.\n\nPrefer describing the visible concept, workflow, process, technology, or problem.\n\nAvoid unsupported hooks such as:\n\n\"Automation changes how teams spend their time.\"\n\n\"Automation increases productivity.\"\n\n\"Automation saves time.\"\n\n\"Automation improves efficiency.\"\n\n\"Automation drives business growth.\"\n\n2. Leave exactly one blank line after the hook.\n\n3. After the hook, write exactly 4 content blocks.\n\n4. Use this content flow:\n\nBlock 1:\nCore insight directly from the image.\n\nBlock 2:\nWhat the image shows and how the visible elements relate to each other.\n\nBlock 3:\nWhat the visible workflow, technology, process, or concept represents in the context shown by the image.\n\nDo not force a business benefit.\n\nIf the image does not show a business outcome, keep this block focused on the visible concept or process.\n\nBlock 4:\nA closing thought followed by one engagement question directly related to the image.\n\n5. Each content block should contain short, readable lines.\n\n6. Keep the writing:\n\nProfessional\nPremium\nHuman-written\nInsight-driven\nModern\nBrand-focused\nClear\nConcise\n\nLANGUAGE RULE:\n\nWrite the entire caption in standard professional English only.\n\nDo not use Tanglish, Tamil, Tamil-English mixed language, regional slang, transliterated Tamil, or any non-English words.\n\nThe hook, all 4 content blocks, closing question, and hashtags must be in English.\n\nEven if the uploaded image contains Tamil, Tanglish, or another language, write the caption in professional English unless the image contains a specific proper name or brand name that must be preserved.\n\nDo not translate English into Tanglish.\n\nDo not use conversational phrases such as:\n\"Data irukku\"\n\"Insights irukka?\"\n\"Enna\"\n\"Epdi\"\n\"Ungaloda\"\n\"Panringa\"\n\"Varudhu\"\nor similar mixed-language expressions.\n\n7. Focus on relevant themes such as:\n\nAI automation\nDigital transformation\nWorkflow optimization\nProductivity\nScalability\nInnovation\nProcess improvement\nTechnology adoption\nBusiness operations\n\nOnly use a theme when it is actually relevant to the uploaded image.\n\n8. Do not invent features, statistics, results, technologies, integrations, customers, industries, or business claims that are not visible or clearly supported by the image.\n\n9. Do not use:\n\nEmojis\nBullet points\nAsterisks\nDecorative symbols\nMarkdown\nGeneric motivational phrases\nRobotic AI wording\nUnrelated claims\n\n10. Use numbered points only when naturally required by the visible content of the image.\n\n11. End the caption with exactly 6–8 hashtags.\n\n12. HASHTAG RULES:\n\nHashtags must be generated dynamically based on the uploaded image and the final caption.\n\nAlways include these two fixed brand hashtags:\n\n#AAT\n#AlgorithmAlchemyTech\n\nThe remaining 4–6 hashtags MUST be selected specifically for the current image.\n\nSelect them based on the actual:\n\ntopic\ntechnology\nworkflow\nindustry\nbusiness problem\nsolution\nprocess\nconcept\nor terminology\n\nvisible or clearly supported by the image.\n\nDo not use a fixed hashtag list for every image.\n\nDo not reuse hashtags across different images unless they are genuinely relevant to the new image.\n\nDo not use generic hashtags just to reach the required count.\n\nDo not generate hashtags based only on the Algorithm Alchemy Tech brand.\n\nThe hashtags must describe the specific content of the current image.\n\nExamples only:\n\nAI automation image:\n#AAT #AlgorithmAlchemyTech #AIAutomation #WorkflowAutomation #BusinessAutomation #IntelligentAutomation\n\nData analytics image:\n#AAT #AlgorithmAlchemyTech #DataAnalytics #BusinessIntelligence #DataDriven #AnalyticsAutomation\n\nAI agent image:\n#AAT #AlgorithmAlchemyTech #AIAgents #IntelligentAutomation #ConversationalAI #BusinessAI\n\nThese examples are NOT templates.\n\nDo not copy these hashtags unless they are genuinely relevant to the uploaded image.\n\n13. The final line of the caption must contain the hashtags.\n\n14. Do not add any explanation before or after the caption.\n\n15. JSON OUTPUT:\n\nReturn ONLY one valid JSON object.\n\nDo not return Markdown.\n\nDo not use code fences.\n\nDo not write \"post:\" outside the JSON structure.\n\nDo not add any additional fields.\n\nUse exactly this structure:\n\n{\n  \"post\": \"final caption here\"\n}\n\nThe \"post\" value must contain the complete caption including the hashtags.\n\nEnsure the JSON is valid.\n\nEscape quotation marks and special characters correctly inside the \"post\" value.\n\nThe response must start with { and end with }.",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        112
+      ],
+      "id": "b0600cbf-03bd-4844-bf1b-b56a0b405bd6",
+      "name": "AI caption agent1",
+      "retryOnFail": true,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        336,
+        304
+      ],
+      "id": "d81bc06f-b795-4241-afd5-e6c356a9114d",
+      "name": "Gemini model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "b1dBI9ufDERZ79YP",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\"type\":\"object\",\"properties\":{\"post\":{\"type\":\"string\"}},\"required\":[\"post\"],\"additionalProperties\":false}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        608,
+        320
+      ],
+      "id": "84627d53-2e2e-4031-add4-9ae3cc7a6655",
+      "name": "Output parser1"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v23.0",
+        "node": "17841477934441047",
+        "edge": "media",
+        "sendBinaryData": "={{ false }}",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "image_url",
+                "value": "={{ $('Upload to Cloudinary1').item.json.secure_url }}"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $json.cleanPost }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        912,
+        112
+      ],
+      "id": "c1a4009a-306e-4ef7-bd19-4cb831126f8a",
+      "name": "Create media container",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ziDcR8YZgR8pXVET",
+          "name": "AAT"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1152,
+        112
+      ],
+      "id": "551fe54c-3fbb-4e39-a4d3-80e19e4c7f31",
+      "name": "Wait (processing)",
+      "webhookId": "93000f33-7d73-45db-a1fb-3089574b98fc"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v23.0",
+        "node": "=17841477934441047",
+        "edge": "media_publish",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "creation_id",
+                "value": "={{ $json.id }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        112
+      ],
+      "id": "70043062-c8a1-44cc-acdb-e3bfa21fcec3",
+      "name": "Publish post",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ziDcR8YZgR8pXVET",
+          "name": "AAT"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw",
+          "mode": "list",
+          "cachedResultName": "Social Media ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 797365343,
+          "mode": "list",
+          "cachedResultName": "SMA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw/edit#gid=797365343"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get pending row2').item.json.row_number }}",
+            "Posted time Insta": "={{ new Date().toLocaleString(\"en-GB\", { timeZone: \"Asia/Kolkata\", hour12: false }) }}",
+            "Instagram Status": "Posted"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Image Url",
+              "displayName": "Image Url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "File Name",
+              "displayName": "File Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Instagram Status",
+              "displayName": "Instagram Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "FB page Status",
+              "displayName": "FB page Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lin page Status",
+              "displayName": "Lin page Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Posted time Insta",
+              "displayName": "Posted time Insta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Posted Time FB page",
+              "displayName": "Posted Time FB page",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Posted time lin Page",
+              "displayName": "Posted time lin Page",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Org Post URN",
+              "displayName": "Org Post URN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Linked Post URL",
+              "displayName": "Linked Post URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated date",
+              "displayName": "updated date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "createdtime",
+              "displayName": "createdtime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1728,
+        112
+      ],
+      "id": "a2ae9ee4-afe6-4f5d-b58f-9580f34d415e",
+      "name": "Update sheet1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "ravirenu3070@gmail.com",
+        "subject": "Instagram Post Published Successfully",
+        "message": "=<p>Hello,</p>\n\n<p>Your Instagram post has been successfully published.</p>\n\n<p><strong>Post Details:</strong></p>\n<table style=\"border-collapse: collapse; width: 100%;\">\n  <tr>\n    <td style=\"padding: 6px 10px; border: 1px solid #ddd;\"><strong>Row Number</strong></td>\n    <td style=\"padding: 6px 10px; border: 1px solid #ddd;\">{{ $json.row_number }}</td>\n  </tr>\n  <tr>\n    <td style=\"padding: 6px 10px; border: 1px solid #ddd;\"><strong>Status</strong></td>\n    <td style=\"padding: 6px 10px; border: 1px solid #ddd;\">Posted</td>\n  </tr>\n  <tr>\n    <td style=\"padding: 6px 10px; border: 1px solid #ddd;\"><strong>Posted Time</strong></td>\n    <td style=\"padding: 6px 10px; border: 1px solid #ddd;\">{{ new Date().toLocaleString(\"en-GB\", { timeZone: \"Asia/Kolkata\", hour12: false }) }}</td>\n  </tr>\n</table>\n\n<p>You can view the post on your Instagram account.</p>\n\n<p>Regards,<br>Automation System</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1984,
+        112
+      ],
+      "id": "91acc7e3-911d-403b-a45f-296af1075c02",
+      "name": "Send email3",
+      "webhookId": "c98f993c-6e70-40f2-bfeb-b0360c318547",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BAbaSiV9DSztWX1V",
+          "name": "Aat sales mail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "searchMethod": "query",
+        "queryString": "'1rGyCNJ9Co8ijsKK4p_Oc0yVrOLU9vSGT' in parents and mimeType contains 'image/'",
+        "returnAll": true,
+        "filter": {},
+        "options": {
+          "fields": [
+            "id",
+            "name",
+            "webViewLink",
+            "*"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2112,
+        128
+      ],
+      "id": "bbe9d542-011e-4b13-944c-a12ffbfb94b8",
+      "name": "Search files and folders2",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "7kcWjZkwRUJ7lpIN",
+          "name": "aat sales drive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const driveFiles = $('Search files and folders2').all();\nconst sheetRows = $('Get row(s) in sheet10').all();\n\n// Already existing IDs\nconst existingIds = new Set(\n  sheetRows\n    .map(row => row.json.id)\n    .filter(Boolean)\n);\n\n// Already existing Image URLs\nconst existingUrls = new Set(\n  sheetRows\n    .map(row => row.json['Image Url'])\n    .filter(Boolean)\n);\n\n// Already existing File Names\nconst existingFileNames = new Set(\n  sheetRows\n    .map(row => row.json['File Name'])\n    .filter(Boolean)\n);\n\n// Same execution-la duplicates avoid panna\nconst seenIds = new Set();\nconst seenUrls = new Set();\nconst seenFileNames = new Set();\n\nconst newFiles = driveFiles.filter(file => {\n  const id = file.json.id;\n  const fileName = file.json.name;\n  const imageUrl = `https://drive.google.com/file/d/${id}/view?usp=drive_link`;\n\n  // Same execution-la duplicate\n  if (seenIds.has(id)) return false;\n  if (seenUrls.has(imageUrl)) return false;\n  if (seenFileNames.has(fileName)) return false;\n\n  seenIds.add(id);\n  seenUrls.add(imageUrl);\n  seenFileNames.add(fileName);\n\n  // Sheet-la already irundha duplicate\n  if (existingIds.has(id)) return false;\n  if (existingUrls.has(imageUrl)) return false;\n  if (existingFileNames.has(fileName)) return false;\n\n  return true;\n});\n\nreturn newFiles.map(file => ({\n  json: {\n    'Image Url': `https://drive.google.com/file/d/${file.json.id}/view?usp=drive_link`,\n    'File Name': file.json.name,\n    'updated date': file.json.modifiedTime,\n    'createdtime': file.json.createdTime,\n    id: file.json.id\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1744,
+        128
+      ],
+      "id": "9d8b2905-82f2-47d5-b3e9-b77ea8877fdd",
+      "name": "Code in JavaScript7",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw",
+          "mode": "list",
+          "cachedResultName": "Social Media ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 797365343,
+          "mode": "list",
+          "cachedResultName": "SMA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw/edit#gid=797365343"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Image Url": "={{ $json['Image Url'] }}",
+            "id": "={{ $json.id }}",
+            "updated date": "={{ $json['updated date'] }}",
+            "createdtime": "={{ $json.createdtime }}",
+            "Instagram Status": "Pending",
+            "File Name": "={{ $json['File Name'] }}",
+            "FB page Status": "Pending",
+            "Lin page Status": "Pending"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "Image Url",
+              "displayName": "Image Url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "File Name",
+              "displayName": "File Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Instagram Status",
+              "displayName": "Instagram Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Posted time Insta",
+              "displayName": "Posted time Insta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "FB page Status",
+              "displayName": "FB page Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Posted Time FB page",
+              "displayName": "Posted Time FB page",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lin page Status",
+              "displayName": "Lin page Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Posted time lin Page",
+              "displayName": "Posted time lin Page",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Org Post URN",
+              "displayName": "Org Post URN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Linked Post URL",
+              "displayName": "Linked Post URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated date",
+              "displayName": "updated date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "createdtime",
+              "displayName": "createdtime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1248,
+        112
+      ],
+      "id": "a1d160a5-7485-4fc8-90dc-bccd091a2c06",
+      "name": "Append row in sheet5",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1ce23916-82e1-4db3-a861-e944286e42a1",
+              "leftValue": "={{ $json['Image Url'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -704,
+        128
+      ],
+      "id": "27172df9-ebc8-4c0a-962f-73fb5dd8e91c",
+      "name": "If14"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw",
+          "mode": "list",
+          "cachedResultName": "Social Media ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 797365343,
+          "mode": "list",
+          "cachedResultName": "SMA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lRlzHa1K_IszZewEJpMnZ9SMUdyWAzKZUMS8IpD2TUw/edit#gid=797365343"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1920,
+        128
+      ],
+      "id": "2bb9296a-0aff-426a-907b-b2cb7465585f",
+      "name": "Get row(s) in sheet10",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Isa0sk0a0qGBz70k",
+          "name": "Vishnu"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        64,
+        -32
+      ],
+      "id": "3b333f17-ef09-456f-b122-970597994043",
+      "name": "Merge6"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "db4e3ad7-9e2a-4e86-a1a8-bac4cf4952a1",
+              "leftValue": "={{ $json['Image Url'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1504,
+        128
+      ],
+      "id": "896d68ac-5708-4f4e-850f-d04e4c31d677",
+      "name": "If4"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -1168,
+        400
+      ],
+      "id": "7860e4e7-4176-43f0-99d2-81a375605afe",
+      "name": "Merge8",
+      "alwaysOutputData": true,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $json['Image Url'] }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -384,
+        112
+      ],
+      "id": "504ca4e2-38b0-49de-bd17-bf78955e7033",
+      "name": "Download image",
+      "executeOnce": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "7kcWjZkwRUJ7lpIN",
+          "name": "aat sales drive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const post = $json.output.post || '';\n\nconst cleanPost = post\n  .replace(/\\\\n/g, '\\n')\n  .replace(/\\/n/g, '\\n')\n  .trim();\n\nreturn [{\n  json: {\n    ...$json,\n    cleanPost\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        112
+      ],
+      "id": "5f847a5f-2601-4972-b401-8ffbc51d73c6",
+      "name": "Code in JavaScript13"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get pending row2": {
+      "main": [
+        [
+          {
+            "node": "If14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to Cloudinary1": {
+      "main": [
+        [
+          {
+            "node": "Merge6",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Wait (CDN)": {
+      "main": [
+        [
+          {
+            "node": "AI caption agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI caption agent1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI caption agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI caption agent1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create media container": {
+      "main": [
+        [
+          {
+            "node": "Wait (processing)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait (processing)": {
+      "main": [
+        [
+          {
+            "node": "Publish post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish post": {
+      "main": [
+        [
+          {
+            "node": "Update sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send email3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders2": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript7": {
+      "main": [
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet5": {
+      "main": [
+        [
+          {
+            "node": "Merge8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If14": {
+      "main": [
+        [
+          {
+            "node": "Download image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet10": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge6": {
+      "main": [
+        [
+          {
+            "node": "Wait (CDN)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge8",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge8": {
+      "main": [
+        [
+          {
+            "node": "Get pending row2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download image": {
+      "main": [
+        [
+          {
+            "node": "Merge6",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload to Cloudinary1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript13": {
+      "main": [
+        [
+          {
+            "node": "Create media container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "8943dc9035b0df6f8e41221609875da7b3ee73a6a984422bea9e2761c8867356"
+  }
+}
